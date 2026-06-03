@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Near International | نير انترناشيونال</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Cairo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #fff5f5 0%, #f0fdf4 100%);
+        }
+        .hero-gradient {
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.95)), url('https://i.ibb.co/d4xbjNNc/file-000000002dd072469498b937e778412a.png');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased selection:bg-emerald-500 selection:text-white">
+
+    <!-- نافذة اختيار المنتجات في الطلب المتطورة (Modal) -->
+    <div id="contactModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black bg-opacity-60 hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center shadow-2xl transform scale-95 transition-transform duration-300">
+            <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                <i class="fa-solid fa-basket-shopping text-emerald-600 text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-1">حددي طلبكِ الآن</h3>
+            <p class="text-gray-500 text-sm mb-5">اختر المنتج المطلوب للتواصل المباشر معنا عبر الواتساب أو الإتصال:</p>
+            
+            <!-- قائمة خيارات المنتجات في الطلبات -->
+            <div class="space-y-3 text-right">
+                <!-- خيار 1: العرض المتكامل -->
+                <a href="https://wa.me/201273046907?text=مرحباً%20نير%20انترناشيونال،%20أود%20طلب%20العرض%20المتكامل%20(كريم%20بوبلار%20+%20نير%20سليم)" target="_blank" class="flex items-center justify-between gap-3 w-full p-3.5 bg-gradient-to-l from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold rounded-2xl transition-all shadow-md group">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-brands fa-whatsapp text-2xl text-emerald-200"></i>
+                        <div>
+                            <span class="block text-sm font-medium opacity-90">العرض السوبر الموفر</span>
+                            <span class="block text-base">طلب العرض المتكامل (المنتجين معاً)</span>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-left text-xs opacity-70 group-hover:translate-x-[-4px] transition-transform"></i>
+                </a>
+
+                <!-- خيار 2: كريم بوبلار -->
+                <a href="https://wa.me/201273046907?text=مرحباً%20نير%20انترناشيونال،%20أود%20طلب%20كريم%20بوبلار%20للتجاعيد" target="_blank" class="flex items-center justify-between gap-3 w-full p-3.5 bg-white hover:bg-gray-50 text-gray-800 font-bold rounded-2xl transition-all border border-gray-200 shadow-sm group">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-brands fa-whatsapp text-2xl text-rose-500"></i>
+                        <div>
+                            <span class="block text-xs text-gray-400 font-normal">عناية بالبشرة والتجاعيد</span>
+                            <span class="block text-base text-gray-900">طلب كريم بوبلار فقط</span>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-left text-xs text-gray-400 group-hover:translate-x-[-4px] transition-transform"></i>
+                </a>
+
+                <!-- خيار 3: نير سليم -->
+                <a href="https://wa.me/201273046907?text=مرحباً%20نير%20انترناشيونال،%20أود%20طلب%20نير%20سليم%20للتخسيس" target="_blank" class="flex items-center justify-between gap-3 w-full p-3.5 bg-white hover:bg-gray-50 text-gray-800 font-bold rounded-2xl transition-all border border-gray-200 shadow-sm group">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-brands fa-whatsapp text-2xl text-emerald-500"></i>
+                        <div>
+                            <span class="block text-xs text-gray-400 font-normal">رشاقة وإنقاص وزن</span>
+                            <span class="block text-base text-gray-900">طلب نير سليم للتخسيس فقط</span>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-left text-xs text-gray-400 group-hover:translate-x-[-4px] transition-transform"></i>
+                </a>
+
+                <div class="relative my-4 flex items-center justify-center">
+                    <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-gray-200"></div></div>
+                    <span class="relative bg-white px-3 text-xs text-gray-400 uppercase">أو إتصال هاتفي</span>
+                </div>
+
+                <!-- خيار 4: الاتصال المباشر -->
+                <a href="tel:01273046907" class="flex items-center justify-center gap-2 w-full py-3 bg-gray-900 hover:bg-gray-800 text-white font-bold rounded-xl transition-all shadow-md text-center">
+                    <i class="fa-solid fa-phone text-sm text-emerald-400"></i>
+                    اتصال هاتفي مباشر: 01273046907
+                </a>
+            </div>
+            
+            <button onclick="toggleModal()" class="mt-4 text-xs text-gray-400 hover:text-gray-600 transition-colors underline block mx-auto">
+                إغلاق النافذة
+            </button>
+        </div>
+    </div>
+
+    <!-- الهيدر / شريط التنقل -->
+    <header class="sticky top-0 bg-white/90 backdrop-blur-md shadow-sm z-40 transition-all">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-2">
+                <img src="https://i.ibb.co/x8L34QtK/FB-IMG-1780502624491.jpg" alt="Near International Logo" class="h-14 w-14 object-contain rounded-full shadow-md border border-gray-100">
+                <span class="font-extrabold text-xl tracking-tight text-emerald-700 hidden sm:block">Near International</span>
+            </a>
+            <button onclick="toggleModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-full font-bold text-sm flex items-center gap-2 transition-all shadow-md shadow-emerald-100 transform hover:-translate-y-0.5">
+                <i class="fa-solid fa-basket-shopping"></i>
+                اطلبي الآن
+            </button>
+        </div>
+    </header>
+
+    <!-- البانر الرئيسي (Hero Section) -->
+    <section class="hero-gradient py-20 lg:py-32 relative overflow-hidden">
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <span class="inline-block bg-rose-100 text-rose-700 font-bold text-xs px-4 py-1.5 rounded-full uppercase tracking-wider mb-4 shadow-sm">عناية متكاملة مصرحة</span>
+            <h1 class="text-3xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight max-w-4xl mx-auto">
+                رجعي شباب بشرتك ورشاقتك.. <br><span class="text-emerald-600">عناية مش محتاجة فلتر</span>
+            </h1>
+            <p class="mt-6 text-base md:text-xl text-gray-600 max-w-2xl mx-auto font-medium leading-relaxed">
+                كريم بوبلار للتجاعيد + نير سليم للتخسيس. منتجات مصرية مصرحة من صيدليات مصر
+            </p>
+            <div class="mt-10 flex flex-col sm:flex-row justify-center items-center gap-4">
+                <button onclick="toggleModal()" class="w-full sm:w-auto px-8 py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-full text-lg shadow-xl shadow-emerald-200 transition-all transform hover:-translate-y-1 flex items-center justify-center gap-3">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i>
+                    اطلبي على واتساب 01273046907
+                </button>
+                <a href="#products" class="w-full sm:w-auto px-8 py-4 bg-white hover:bg-gray-50 text-gray-700 border border-gray-200 font-bold rounded-full text-lg shadow-sm transition-all text-center">
+                    تصفح المنتجات
+                </a>
+            </div>
+        </div>
+        <div class="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t href-gray-50 pointer-events-none"></div>
+    </section>
+
+    <!-- قسم المنتجات -->
+    <section id="products" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-extrabold text-gray-900 md:text-4xl">منتجاتنا الرائدة</h2>
+                <div class="w-24 h-1 bg-emerald-600 mx-auto mt-4 rounded-full"></div>
+                <p class="text-gray-500 mt-2">مجموعتنا الخاصة والمصممة بعناية فائقة لجمالك ورشاقتك</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+                <!-- كرت منتج نير سليم -->
+                <div class="bg-white rounded-3xl shadow-xl overflow-hidden hover:shadow-2xl transition-all border border-gray-100 flex flex-col group">
+                    <div class="relative overflow-hidden h-72 bg-gray-100">
+                        <img src="https://i.ibb.co/JhmKGn6/IMG-20260603-WA0107.jpg" alt="نير سليم للتخسيس" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 right-4 bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-md">الأكثر مبيعاً</span>
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">نير سليم للتخسيس</h3>
+                        <p class="text-gray-600 leading-relaxed flex-grow">
+                            اختيارك الذكي لرشاقة بلا حدود. ودعي الشيبسي ودهونه وابدئي بخطوات صح مع نيرسليم. بوابتك للقوام الجذاب.
+                        </p>
+                        <button onclick="toggleModal()" class="mt-6 w-full py-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold rounded-xl transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-basket-shopping"></i>
+                            اطلبي هذا المنتج الآن
+                        </button>
+                    </div>
+                </div>
+
+                <!-- كرت منتج كريم بوبلار -->
+                <div class="bg-white rounded-3xl shadow-xl overflow-hidden hover:shadow-2xl transition-all border border-gray-100 flex flex-col group">
+                    <div class="relative overflow-hidden h-72 bg-gray-100">
+                        <img src="https://i.ibb.co/hxhnjPhq/IMG-20260603-WA0112.jpg" alt="كريم بوبلار للتجاعيد" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 right-4 bg-rose-500 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-md">تركيبة ثورية</span>
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">كريم بوبلار للتجاعيد</h3>
+                        <p class="text-gray-600 leading-relaxed flex-grow">
+                            الثوري في علاج التجاعيد والبقع وآثار إجهاد البشرة وتأكسدها. بيفقد 1% من كولاجينك كل سنة من سن 25... اسألي دلوقتي عن بوبلار.
+                        </p>
+                        <button onclick="toggleModal()" class="mt-6 w-full py-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold rounded-xl transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-basket-shopping"></i>
+                            اطلبي هذا المنتج الآن
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم ليه إحنا؟ -->
+    <section class="py-20 gradient-bg">
+        <div class="container mx-auto px-4 max-w-5xl">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-extrabold text-gray-900 md:text-4xl">لماذا تختارين Near International؟</h2>
+                <div class="w-24 h-1 bg-emerald-600 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- الميزة الأولى -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-all text-center">
+                    <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-2xl mx-auto mb-5">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">تركيبة آمنة</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">مصرحة بالكامل ومتوفرة في كبرى صيدليات مصر لضمان أعلى مستويات الأمان والجودة.</p>
+                </div>
+                <!-- الميزة الثانية -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-all text-center">
+                    <div class="w-14 h-14 bg-rose-100 text-rose-500 rounded-full flex items-center justify-center text-2xl mx-auto mb-5">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">نتائج سريعة</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">فقرة واحدة وترجع شبابك من الأول وجديد بفاعلية ملحوظة ووقت قياسي.</p>
+                </div>
+                <!-- الميزة الثالثة -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-all text-center">
+                    <div class="w-14 h-14 bg-blue-100 text-blue-500 rounded-full flex items-center justify-center text-2xl mx-auto mb-5">
+                        <i class="fa-solid fa-sparkles"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">عناية متكاملة</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">تخسيس وقوام مثالي + بشرة نضرة خالية من العيوب في مكان واحد وبأعلى جودة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- معرض صور المنتجات الاحترافي -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-extrabold text-gray-900">ألبوم منتجاتنا والنتائج</h2>
+                <div class="w-24 h-1 bg-emerald-600 mx-auto mt-4 rounded-full"></div>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-6xl mx-auto">
+                <div class="overflow-hidden rounded-2xl shadow-md h-64 bg-gray-100 group">
+                    <img src="https://i.ibb.co/xtbXf0kn/IMG-20260603-WA0101.jpg" alt="Near International Gallery" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-300">
+                </div>
+                <div class="overflow-hidden rounded-2xl shadow-md h-64 bg-gray-100 group">
+                    <img src="https://i.ibb.co/k6HJgvkB/file-0000000017fc71f4babd17aba5fdbb53-1.png" alt="Near International Gallery" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-300">
+                </div>
+                <div class="overflow-hidden rounded-2xl shadow-md h-64 bg-gray-100 group">
+                    <img src="https://i.ibb.co/qFjnMG85/file-00000000b71c7246b645b6c5a2fc502d.png" alt="Near International Gallery" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-300">
+                </div>
+                <div class="overflow-hidden rounded-2xl shadow-md h-64 bg-gray-100 group">
+                    <img src="https://i.ibb.co/m5Q7bZLs/file-00000000cec07243ad48826177cab5a0.png" alt="Near International Gallery" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-300">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر (تذييل الصفحة) -->
+    <footer class="bg-gray-900 text-gray-400 py-12 border-t border-gray-800">
+        <div class="container mx-auto px-4 max-w-5xl text-center">
+            <img src="https://i.ibb.co/x8L34QtK/FB-IMG-1780502624491.jpg" alt="Near International" class="h-16 w-16 mx-auto mb-4 rounded-full border-2 border-emerald-600 p-0.5 object-contain">
+            <h4 class="text-white font-bold text-xl mb-2">شركة Near International - نير انترناشيونال</h4>
+            
+            <button onclick="toggleModal()" class="inline-flex items-center gap-2 text-emerald-400 font-bold hover:text-emerald-300 transition-colors my-4 text-lg bg-gray-800 px-6 py-2 rounded-full border border-gray-700">
+                <i class="fa-solid fa-cart-plus text-sm"></i>
+                اضغط هنا لاختيار المنتج وطلب الاستفسار
+            </button>
+
+            <!-- روابط ومواقع التواصل -->
+            <div class="flex justify-center gap-4 my-4">
+                <a href="http://facebook.com/share/1E1qMSjJNK" target="_blank" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-white hover:bg-blue-600 transition-colors shadow-inner" title="تابعونا على فيسبوك">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+            </div>
+
+            <!-- الهاشتاجات المرفقة -->
+            <div class="flex flex-wrap justify-center gap-2 text-xs text-gray-500 my-4">
+                <span>#NearI_nternational</span>
+                <span>#تخسيس</span>
+                <span>#نير_سليم</span>
+                <span>#بشرة</span>
+            </div>
+
+            <hr class="border-gray-800 my-6">
+            <p class="text-xs text-gray-600">&copy; 2026 Near International. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- زر واتساب العائم الثابت بالزاوية (Floating Action Button) -->
+    <button onclick="toggleModal()" class="fixed bottom-6 left-6 z-40 w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center text-3xl shadow-2xl hover:scale-110 transition-transform duration-200 cursor-pointer" title="ابدأ الطلب">
+        <i class="fa-solid fa-cart-shopping text-xl"></i>
+    </button>
+
+    <!-- سكربت جافا سكريبت للتحكم في عمل النافذة المنبثقة -->
+    <script>
+        function toggleModal() {
+            const modal = document.getElementById('contactModal');
+            const modalContent = modal.querySelector('div');
+            
+            if(modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    modal.classList.remove('opacity-0');
+                    modalContent.classList.remove('scale-95');
+                    modalContent.classList.add('scale-100');
+                }, 10);
+            } else {
+                modal.classList.add('opacity-0');
+                modalContent.classList.remove('scale-100');
+                modalContent.classList.add('scale-95');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('contactModal');
+            if (event.target == modal) {
+                toggleModal();
+            }
+        }
+    </script>
+</body>
+</html>
